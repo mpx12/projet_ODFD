@@ -55,7 +55,7 @@ disp('Start OFDM Transmission')
 txbits = randi([0 1],conf.nbits,1);
 
 % Transmit Function
-[txsignal, conf] = txofdm(txbits,conf, fc);
+[txsignal, conf] = txofdm(txbits,conf);
 
 rawtxsignal = [ zeros(conf.f_s,1) ; txsignal ; zeros(conf.f_s,1) ];
 rawtxsignal = [  rawtxsignal  zeros(size(rawtxsignal)) ];
