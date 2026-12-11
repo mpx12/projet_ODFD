@@ -34,13 +34,13 @@ for i = L * frame_sync_length + 1 : length(rx_signal)
 end
 
 % Plot
-figure;
-plot(T_all); hold on;
-yline(detection_threshold, 'r--', 'Threshold');
-xline(beginning_of_data - 1 - frame_sync_length, 'g--', 'Detected peak');
-xlabel('Sample index');
-ylabel('T');
-title('Correlation test statistic');
-grid on;
+%figure;
+%plot(T_all); hold on;
+%yline(detection_threshold, 'r--', 'Threshold');
+%xline(beginning_of_data - 1 - frame_sync_length, 'g--', 'Detected peak');
+%xlabel('Sample index');
+%ylabel('T');
+%title('Correlation test statistic');
+%grid on;
 
 end

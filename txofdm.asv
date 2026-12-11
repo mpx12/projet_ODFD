@@ -25,13 +25,14 @@ filtered_tx_preamble = conv(preamble_up, conf.sc.txpulse, "same");
 
 %generate training symbols
 tx_training_bits = randi([0 1],2*conf.ofdm.ncarrier,1);
-
-%add training bits to data
-txbits = cat(1, tx_training_bits, txbits);
+conf.training_symbols = pskmod(tx_training_bits, M, pi/M, 'bin', 'InputType', 'bit');
 
 %Map the data into symbols
 mapped_signal = pskmod(txbits, M, pi/M, 'bin', 'InputType', 'bit');
 output_signal = [];
+
+%add training symbols to data
+mapped_signal = cat(1, conf.training_symbols, mapped_signal);
 
 for k = 1:(length(mapped_signal)/conf.ofdm.ncarrier)
 
@@ -50,7 +51,10 @@ for k = 1:(length(mapped_signal)/conf.ofdm.ncarrier)
 end
 
 size(output_signal)
+
+%resample
 resampled_signal = ofdm_tx_resampling(output_signal, conf);
+
 conf.datalength = length(resampled_signal);
 
 comb_signal = cat(1, filtered_tx_preamble.', resampled_signal);
