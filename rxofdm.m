@@ -17,7 +17,7 @@ n = (0:length(rxsignal)-1).';
 remixed_signal = rxsignal .* exp(-1i * 2 * pi * conf.f_c / conf.f_s * n);
 
 %lowpass filter
-filtered_signal = ofdmlowpass(remixed_signal,conf);
+filtered_signal = 2*ofdmlowpass(remixed_signal,conf);
 
 %frame synchronization
 matched_signal_for_sync = conv(filtered_signal, conf.sc.txpulse, "same"); 
@@ -62,6 +62,7 @@ end
 
 %equalization
 symbols_hat = fft_symbols./H_hat;
+%symbols_hat = fft_symbols./H;
 
 %parallel to serial
 symbols_hat = reshape(symbols_hat.', [], 1); 
