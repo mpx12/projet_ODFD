@@ -55,7 +55,7 @@ for k = 1:size(fft_symbols, 1)
         theta_hats = (1/4)*angle(-(fft_symbols(k,n)^4)) + ((pi/2)*(-1:4));
         [~, idx] = min(abs(theta_hat(k,n) - theta_hats));    
         theta = theta_hats(idx);
-        theta_hat(k+1, n) = mod(theta*0.5 + theta_hat(k,n)*0.5, 2*pi);
+        theta_hat(k+1,n) = mod(theta, 2*pi);
         H_hat(k,n) = H_mag(n).*exp(1j*theta_hat(k+1,n));
     end
 end

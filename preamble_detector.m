@@ -26,9 +26,9 @@ for i = L * frame_sync_length + 1 : length(rx_signal)
             
             current_peak_value = T;
         end
-        %if (samples_after_threshold == 0)
-            %break;
-        %end
+        if (samples_after_threshold == 0)
+            return;
+        end
     end
     
 end
@@ -42,5 +42,8 @@ end
 %ylabel('T');
 %title('Correlation test statistic');
 %grid on;
+
+error('No synchronization sequence found.');
+return
 
 end
