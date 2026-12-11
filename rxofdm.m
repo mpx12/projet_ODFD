@@ -35,12 +35,12 @@ signal_no_cp = parallel_signal(:,1+conf.ofdm.cplen:end);
 
 %apply FFT
 fft_symbols = fft(signal_no_cp, [], 2);
-plot(fft_symbols(1,:), 'o'); axis equal;grid on
 
 %calculate H from training samples
 theta_hat = zeros(size(fft_symbols));
+training_sym = fft_symbols(1,:);
 
-H = fft_symbols(1) ./ conf.training_symbols.';
+H = fft_symbols(1,:) ./ conf.training_symbols.';
 theta_hat(1,:) = mod(angle(H),2*pi);
 H_mag = abs(H);
 
@@ -51,12 +51,13 @@ fft_symbols = fft_symbols(2:end, :);
 H_hat = zeros(size(fft_symbols));
 
 for k = 1:size(fft_symbols, 1)
-    theta_hats = (1/4)*angle(-(fft_symbols(k, :).^4)) + ((pi/2)*(-1:4)');
-    diffs = abs(theta_hat(k, :)' - theta_hats');
-    [~, idx] = min(diffs, [], 2);   
-    theta = theta_hats(idx + (0:511)' * 6);  
-    theta_hat(k+1, :) = mod(theta'*0.01 + theta_hat(k, :)*0.99, 2*pi);
-    H_hat(k, :) = H_mag.*exp(1j*theta_hat(k+1, :));
+    for n = 1:size(fft_symbols, 2)
+        theta_hats = (1/4)*angle(-(fft_symbols(k,n)^4)) + ((pi/2)*(-1:4));
+        [~, idx] = min(abs(theta_hat(k,n) - theta_hats));    
+        theta = theta_hats(idx);
+        theta_hat(k+1, n) = mod(theta*0.5 + theta_hat(k,n)*0.5, 2*pi);
+        H_hat(k,n) = H_mag(n).*exp(1j*theta_hat(k+1,n));
+    end
 end
 
 %equalization
@@ -68,5 +69,9 @@ symbols_hat = reshape(symbols_hat.', [], 1);
 %demapping
 rxbits = pskdemod(symbols_hat, 4, pi/4, 'bin', 'OutputType', 'bit');
 
-plot(symbols_hat, 'o'); axis equal;grid on
+plot(training_sym./H, 'o'); 
+%axis equal;
+%grid on
+%hold on
+%plot(conf.training_symbols, 'o'); 
 end
