@@ -71,8 +71,8 @@ symbols_hat = reshape(symbols_hat.', [], 1);
 rxbits = pskdemod(symbols_hat, 4, pi/4, 'bin', 'OutputType', 'bit');
 
 plot(training_sym./H, 'o'); 
-%axis equal;
-%grid on
-%hold on
-%plot(conf.training_symbols, 'o'); 
+axis equal;
+grid on
+hold on
+plot(conf.training_symbols, 'o'); 
 end

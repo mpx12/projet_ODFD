@@ -7,6 +7,9 @@ function [txsignal, conf] = txofdm(txbits,conf)
 %   txbits  : Information bits
 %   conf    : Universal configuration structure
 
+
+
+
 txsignal = zeros(length(txbits),1);
 
 M = 4;
@@ -71,4 +74,5 @@ fprintf('Preamble peak: %.3f\n', max(abs(filtered_tx_preamble)));
 fprintf('OFDM peak:     %.3f\n', max(abs(resampled_signal)));
 fprintf('Combined peak: %.3f\n', max(abs(comb_signal)));
 
+txsignal = real(txsignal);
 end

@@ -11,11 +11,13 @@ clc;
 % Options for transmission are : 
 % emulator: use a channel emulator with 5 different configurations.
 % audio: use the loudspeaker and microphone for the data transmission
-conf.audiosystem = 'emulator'; 
+conf.audiosystem = 'audio'; 
 
+% Option for color of the transmitted image: grayscale or color
+color = 'color';
 %Emulator configuration
 conf.emulator_idx = 1; % 1 to 5 yields different channels
-conf.emulator_snr = 10;
+conf.emulator_snr = 100;
 
 % General parameters 
 conf.nbits   = 512*2*50;  % number of bits 
@@ -54,8 +56,11 @@ disp('Start OFDM Transmission')
 % Generate random data
 txbits = randi([0 1],conf.nbits,1);
 
+% Convert the image into bits
+bits = image_to_bits('burg.jpg', color);
+
 % Transmit Function
-[txsignal, conf] = txofdm(txbits,conf);
+[txsignal, conf] = txofdm(bits,conf);
 
 rawtxsignal = [ zeros(conf.f_s,1) ; txsignal ; zeros(conf.f_s,1) ];
 rawtxsignal = [  rawtxsignal  zeros(size(rawtxsignal)) ];
@@ -94,7 +99,58 @@ end
 % Receive Function
 [rxbits conf]       = rxofdm(rxsignal,conf);
 
-res.biterrors    = sum(rxbits ~= txbits);
-ber = res.biterrors/length(rxbits)
+% res.biterrors    = sum(rxbits ~= txbits);
+% ber = res.biterrors/length(rxbits)
+
+bits_to_image(rxbits, color);
+
+% %Image reconstruction
+% width = 256;
+% height = 256;
+% if strcmp(color,'grayscale')
+%     channels = 1;
+% else 
+%     channels = 3;
+% end
+% bits_per_pixel = 8;
+% 
+% length(txsignal)
+% length(rxbits)
+% % 1. Check length validity
+% expected_len = width * height * bits_per_pixel;
+% if length(rxbits) ~= expected_len
+%     error('Expected %d bits, but got %d.', expected_len, length(rxbits));
+% end
+% 
+% % 2. Reshape into groups of 8
+% % We reshape so that each column represents one pixel's 8 bits.
+% % Dimensions become: 8 x 65536
+% bits_matrix = reshape(rxbits, bits_per_pixel, []);
+% 
+% % 3. Convert Binary to Integer (0-255)
+% % We create a row vector of powers of 2: [128 64 32 16 8 4 2 1]
+% powersOf2 = 2.^(bits_per_pixel-1 : -1 : 0);
+% 
+% % Multiply the bits matrix (transposed) by the powers vector
+% % This mathematically reconstructs the byte value from binary.
+% pixel_values = sum(bits_matrix' .* powersOf2, 2);
+% 
+% % 4. Reshape back to 2D Image (256x256) and Cast to uint8
+% img = uint8(reshape(pixel_values, height, width));
+% 
+% % 5. Display the result
+% figure;
+% imshow(img);
+% title('Reconstructed 8-bit Grayscale Image');
+
+% [rxbits, conf] = rxofdm(rxsignal, conf);
+% errs   = (rxbits(:) ~= txbits(:));        % 1 where a bit is wrong
+% nbits  = (1:numel(errs))';
+% cumBER = cumsum(errs) ./ nbits;           % BER after n bits
+% 
+% figure;
+% plot(nbits, cumBER, 'LineWidth', 1.2); grid on;
+% xlabel('Number of bits received');
+% ylabel('Bit error rate');
 
 %Hello
