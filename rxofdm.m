@@ -1,4 +1,4 @@
-function [rxbits, conf] = rxofdm(rxsignal,conf)
+function [rxbits, conf, fft_symbols, H, theta_hat] = rxofdm(rxsignal,conf)
 % Digital Receiver
 %
 %   [txsignal conf] = tx(txbits,conf) implements a complete causal
@@ -70,9 +70,9 @@ symbols_hat = reshape(symbols_hat.', [], 1);
 %demapping
 rxbits = pskdemod(symbols_hat, 4, pi/4, 'bin', 'OutputType', 'bit');
 
-plot(training_sym./H, 'o'); 
-axis equal;
-grid on
-hold on
-plot(conf.training_symbols, 'o'); 
+% plot(training_sym./H, 'o'); 
+% axis equal;
+% grid on
+% hold on
+% plot(conf.training_symbols, 'o'); 
 end

@@ -1,4 +1,4 @@
-function [txsignal, conf] = txofdm(txbits,conf)
+function [txsignal, conf, txcompl] = txofdm(txbits,conf)
 % Digital Transmitter
 %
 %   [txsignal conf] = tx(txbits,conf) implements a complete transmitter
@@ -74,5 +74,6 @@ fprintf('Preamble peak: %.3f\n', max(abs(filtered_tx_preamble)));
 fprintf('OFDM peak:     %.3f\n', max(abs(resampled_signal)));
 fprintf('Combined peak: %.3f\n', max(abs(comb_signal)));
 
+txcompl = txsignal;
 txsignal = real(txsignal);
 end

@@ -1,4 +1,4 @@
-function [bits] = image_to_bits(filename, color)
+function bits = image_to_bits(filename, color)
 %Image transmission function
 
 % 1. Read image

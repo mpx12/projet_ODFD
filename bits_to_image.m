@@ -1,4 +1,4 @@
-function [img] = bits_to_image(bits, color)
+function img = bits_to_image(bits, color)
 
 %Image reconstruction
 width = 64;
@@ -34,6 +34,6 @@ pixel_values = sum(bits_matrix' .* powersOf2, 2);
 img = uint8(reshape(pixel_values, height, width, channels));
 
 % 5. Display the result
-figure;
-imshow(img);
-title('Reconstructed 8-bit Grayscale Image');
+% figure;
+% imshow(img);
+% title('Reconstructed 8-bit Grayscale Image');
