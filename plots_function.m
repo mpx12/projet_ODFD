@@ -11,14 +11,17 @@ xlabel('Number of bits received');
 ylabel('Bit error rate');
 
 
-% Plot signal Constellation after the channel
+% Flatten in transmission order (symbol after symbol, as in the receiver)
+rx_vec = reshape(recieve_raw.', [], 1);
+idx    = (1:length(rx_vec)).';            % sample index = time order
+
 figure;
-scatter(real(recieve_raw), imag(recieve_raw), 'filled');
+scatter(real(rx_vec), imag(rx_vec), 12, idx, 'filled');
+colormap(turbo);                          % smooth gradient (or parula, jet, hsv)
+cb = colorbar; cb.Label.String = 'Sample index';
 title('RX Constellation');
-xlabel('Real');
-ylabel('Imaginary');
-grid on;
-axis equal;
+xlabel('Real'); ylabel('Imaginary');
+grid on; axis equal;
 
 % Plot the image
 if strcmp(transmission, 'image')
